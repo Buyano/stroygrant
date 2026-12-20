@@ -1599,9 +1599,11 @@
       width: 68px;
       aspect-ratio: 1;
       border-radius: 50%;
-      background: url('premium/assets/img/founders.webp?v=3') 45% 53% / 290% auto;
+      background: url('premium/assets/img/sergey-avatar.webp?v=1') center / cover no-repeat;
     }
-    .contact-card__photo--pavel { background-position: 73% 7%; }
+    .contact-card__photo--pavel {
+      background: url('premium/assets/img/founders.webp?v=3') 73% 7% / 290% auto;
+    }
     .contact-card__photo--tg { display: grid; place-items: center; background: #eee8df; color: #654724; }
     .contact-card__photo .icon { width: 34px; height: 34px; }
     .contact-card h3 { margin: 0 0 5px; font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
@@ -2750,13 +2752,48 @@
           <div class="quiz__widget">
             <div class="quiz__progress-wrap" aria-live="polite">
               <span class="quiz__progress-bar"></span>
-              <span class="quiz__progress-text">Расчёт пройден на 20%</span>
+              <span class="quiz__progress-text">Расчёт пройден на 17%</span>
             </div>
 
             <!-- Шаг 1 -->
-            <div class="quiz-step" data-key="Этажность">
+            <div class="quiz-step" data-key="Тип дома">
               <div class="quiz-step__head">
                 <span class="quiz-step__pill">Вопрос 1</span>
+                <h3 class="quiz-step__q" tabindex="-1">Какой дом вы хотите?</h3>
+              </div>
+              <div class="quiz-options--visual quiz-options--visual-2">
+                <button type="button" class="quiz-option quiz-option--card" data-answer="Дом из газоблока" aria-pressed="false">
+                  <span class="quiz-option__media">
+                    <picture>
+                      <source srcset="premium/assets/img/quiz/gasblock.webp" type="image/webp">
+                      <img src="premium/assets/img/quiz/gasblock.jpg" alt="Дом из газоблока" width="1024" height="768" loading="lazy">
+                    </picture>
+                  </span>
+                  <span class="quiz-option__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="quiz-option__label">Дом из газоблока</span>
+                </button>
+
+                <button type="button" class="quiz-option quiz-option--card" data-answer="Каркасный дом" aria-pressed="false">
+                  <span class="quiz-option__media">
+                    <picture>
+                      <source srcset="premium/assets/img/quiz/frame.webp" type="image/webp">
+                      <img src="premium/assets/img/quiz/frame.jpg" alt="Каркасный дом" width="1024" height="768" loading="lazy">
+                    </picture>
+                  </span>
+                  <span class="quiz-option__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="quiz-option__label">Каркасный дом</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Шаг 2 -->
+            <div class="quiz-step" data-key="Этажность" hidden>
+              <div class="quiz-step__head">
+                <span class="quiz-step__pill">Вопрос 2</span>
                 <h3 class="quiz-step__q" tabindex="-1">Сколько этажей вы хотите в доме?</h3>
               </div>
               <div class="quiz-options--visual">
@@ -2796,10 +2833,10 @@
               </div>
             </div>
 
-            <!-- Шаг 2 -->
+            <!-- Шаг 3 -->
             <div class="quiz-step" data-key="Площадь" hidden>
               <div class="quiz-step__head">
-                <span class="quiz-step__pill">Вопрос 2</span>
+                <span class="quiz-step__pill">Вопрос 3</span>
                 <h3 class="quiz-step__q" tabindex="-1">Планируемая площадь дома?</h3>
               </div>
               <div class="quiz-options--text">
@@ -2822,10 +2859,10 @@
               </div>
             </div>
 
-            <!-- Шаг 3 -->
+            <!-- Шаг 4 -->
             <div class="quiz-step" data-key="Участок" hidden>
               <div class="quiz-step__head">
-                <span class="quiz-step__pill">Вопрос 3</span>
+                <span class="quiz-step__pill">Вопрос 4</span>
                 <h3 class="quiz-step__q" tabindex="-1">У вас уже есть свой участок?</h3>
               </div>
               <div class="quiz-options--text">
@@ -2848,10 +2885,10 @@
               </div>
             </div>
 
-            <!-- Шаг 4 -->
+            <!-- Шаг 5 -->
             <div class="quiz-step" data-key="Способ покупки" hidden>
               <div class="quiz-step__head">
-                <span class="quiz-step__pill">Вопрос 4</span>
+                <span class="quiz-step__pill">Вопрос 5</span>
                 <h3 class="quiz-step__q" tabindex="-1">Как планируете приобретать дом&nbsp;— в&nbsp;ипотеку или за&nbsp;наличные?</h3>
               </div>
               <div class="quiz-options--text quiz-options--text-3">
