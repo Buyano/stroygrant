@@ -17,9 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="premium/assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="license" href="premium/assets/fonts/OFL.txt">
   <link rel="stylesheet" href="premium/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
@@ -38,10 +36,52 @@
   }
   </script>
   <style>
+    /* golos-text-cyrillic-ext-wght-normal */
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400 900;
+      src: url(premium/assets/fonts/golos-text-cyrillic-ext-wght-normal.woff2) format('woff2-variations');
+      unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+    }
+
+    /* golos-text-cyrillic-wght-normal */
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400 900;
+      src: url(premium/assets/fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2-variations');
+      unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+    }
+
+    /* golos-text-latin-ext-wght-normal */
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400 900;
+      src: url(premium/assets/fonts/golos-text-latin-ext-wght-normal.woff2) format('woff2-variations');
+      unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
+
+    /* golos-text-latin-wght-normal */
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400 900;
+      src: url(premium/assets/fonts/golos-text-latin-wght-normal.woff2) format('woff2-variations');
+      unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    }
+
+    button, input, select, textarea { font-family: var(--font-sans); }
+
     /* Макет первого экрана premium */
     :root {
       --font-sans: "Golos Text", "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: var(--font-sans);
       --hero-accent: #f2ce97;
       --header-bg: #191613;
     }
@@ -416,7 +456,7 @@
 
     .geo-banner__title {
       margin: 0 0 26px;
-      font-family: "Golos Text", var(--font-sans);
+      font-family: var(--font-sans);
       font-size: clamp(28px, 3.6vw, 54px);
       font-weight: 800;
       line-height: 1.08;
@@ -434,7 +474,7 @@
       list-style: none;
       display: grid;
       gap: 8px;
-      font-family: "Golos Text", var(--font-sans);
+      font-family: var(--font-sans);
       font-size: clamp(14px, 1.4vw, 20px);
       font-weight: 700;
       line-height: 1.45;
@@ -1388,40 +1428,9 @@
       .geo-map__label { transform-box: fill-box; transform-origin: right center; scale: 1.45; }
       .geo-map__label:last-child { transform-origin: 53% top; scale: 1.4; }
 
-      /* О компании, Ипотека, Контакты, Подвал на мобильном */
-      .about__lead { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
-      .principles { margin: 22px 0; }
-      .principles li { padding: 13px 0; font-size: 15px; gap: 12px; }
-      .geo { gap: 8px; margin-bottom: 24px; }
-      .geo__label { width: 100%; font-size: 13px; margin-bottom: 2px; }
-      .geo .chip { padding: 7px 12px; font-size: 13.5px; }
-      .about__tg { padding: 16px; border-radius: 16px; gap: 12px 14px; flex-wrap: wrap; }
-      .about__tg-icon { width: 42px; height: 42px; }
       .about__tg-text { flex: 1 1 calc(100% - 60px); min-width: 0; }
-      .about__tg-text b { font-size: 15px; }
-      .about__tg-text span { display: block; font-size: 14px; line-height: 1.45; }
-      .about__tg-btn { width: 100%; margin-left: 0; min-height: 44px; }
-      .founders { border-radius: 20px; }
-      .founders__photo { height: auto; aspect-ratio: auto; max-height: none; object-fit: contain; }
-      .founders__text { padding: 18px 18px 20px; }
-      .founders__text h3 { font-size: 22px; }
-      .founders__text p { font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
-
-      /* Контакты — компактные строки: аватар слева, имя и телефон справа */
-      .cards-3 { gap: 12px; }
-      .person {
-        display: grid;
-        grid-template-columns: 52px minmax(0, 1fr);
-        column-gap: 16px;
-        padding: 18px 16px 12px;
-        border-radius: 16px;
-        text-align: left;
-      }
-      .person .avatar { grid-row: 1 / span 3; width: 52px; height: 52px; margin: 2px 0 0; font-size: 24px; }
-      .person h3 { margin: 0; font-size: 20px; }
-      .person__role { margin: 4px 0 0; font-size: 12px; letter-spacing: .06em; line-height: 1.4; }
-      .person__phone { display: flex; align-items: center; min-height: 44px; font-size: 20px; margin: 0; }
-      .person .btn--small { grid-column: 1 / -1; min-height: 46px; margin: 4px 0 6px; }
+      .about__tg-text span { display: block; line-height: 1.45; }
+      .about__tg-btn { width: 100%; justify-content: flex-start; }
 
       .footer { padding-top: 40px; }
       .footer__in { gap: 20px; padding-bottom: 20px; }
@@ -1450,7 +1459,7 @@
 
     /* Большой полноширинный квиз расчёта стоимости (без правой колонки) */
     #quiz {
-      --font-quiz: "Golos Text", var(--font-sans);
+      --font-quiz: var(--font-sans);
       scroll-margin-top: 24px;
       background: #191613;
       color: #fff;
@@ -1564,6 +1573,67 @@
 
     /* Подпись секции контактов на светлом фоне #f2efea: #a16207 даёт 4.3:1, нужно ≥4.5:1 */
     #contacts .eyebrow { color: #94600f; }
+
+    #contacts .section-head { margin-bottom: clamp(30px, 4vw, 54px); }
+    #contacts h2 { font-size: clamp(34px, 3.55vw, 54px); letter-spacing: -.04em; line-height: 1.08; margin-bottom: 16px; }
+    #contacts .section-head__sub { max-width: 660px; font-size: 17px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 32px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 18px;
+    }
+    .contact-card__head { display: flex; align-items: center; gap: 18px; }
+    .contact-card__photo {
+      flex: none;
+      width: 68px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: url('premium/assets/img/founders.webp?v=3') 45% 53% / 290% auto;
+    }
+    .contact-card__photo--pavel { background-position: 73% 7%; }
+    .contact-card__photo--tg { display: grid; place-items: center; background: #eee8df; color: #654724; }
+    .contact-card__photo .icon { width: 34px; height: 34px; }
+    .contact-card h3 { margin: 0 0 5px; font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
+    .contact-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+    .contact-card__link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      font-size: clamp(22px, 1.85vw, 28px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.5;
+    }
+    .contact-card__link svg, .contact-card:is(:hover, :focus-visible) .contact-card__link { color: #905815; }
+    @media (max-width: 1190px) {
+      .contact-grid { gap: 14px; }
+      .contact-card { padding: 22px; }
+      .contact-card__head { gap: 12px; }
+      .contact-card__photo { width: 52px; }
+      .contact-card h3 { font-size: 21px; }
+      .contact-card p { font-size: 14px; }
+    }
+    @media (max-width: 960px) {
+      #contacts .container { max-width: 660px; }
+      #contacts .section-head__sub { font-size: 16px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 20px; gap: 16px; }
+      .contact-card__link { padding-top: 13px; }
+    }
+
 
     /* Убираем «висячие» слова в конце абзацев */
     p, li { text-wrap: pretty; }
@@ -2159,119 +2229,142 @@
       overflow-x: clip;
     }
 
-    /* Планшет: без пустых полей «на весь экран», фото основателей и контакты — в ряд */
+    /* Планшет: без пустых полей «на весь экран» */
     @media (min-width: 641px) and (max-width: 1023px) {
       .geo-banner, .catalog, .quiz-section { min-height: 0; padding-block: 72px; }
       .quiz-section__title { text-wrap: balance; }
-      .about__lead { text-wrap: pretty; }
       .catalog-check { padding-block: 4px; font-size: 13.5px; line-height: 1.5; }
       .catalog-check input { width: 20px; height: 20px; margin-top: 0; }
       .catalog-policy-link { text-align: left; }
       .footer__nav, .footer__contacts { gap: 0; }
       .footer__nav a, .footer__contacts a { display: flex; align-items: center; min-height: 40px; }
-      .founders { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); max-width: none; align-items: center; }
-      .founders__photo { height: auto; aspect-ratio: auto; max-height: none; object-fit: contain; }
-      .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .person { padding: 26px 14px; }
-      .person h3 { font-size: 20px; }
-      .person__role { min-height: 2.8em; margin-bottom: 8px; letter-spacing: .06em; line-height: 1.4; }
-      .person__phone { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 18px; margin: 0; }
     }
 
     /* На сенсорных экранах hover «залипает» после касания — убираем сдвиги */
     @media (hover: none) {
       .btn:hover, .hero__primary:hover, .catalog-submit:hover, .mortgage-submit:hover,
-      .person:hover, .about__tg:hover, .quiz__next:hover:not(:disabled) { transform: none; }
+      .about__tg:hover, .quiz__next:hover:not(:disabled) { transform: none; }
     }
 
-    .founders__photo {
-      height: auto;
-      aspect-ratio: auto;
-      max-height: none;
-      object-fit: contain;
+    /* О компании */
+    .about { background: var(--surface); }
+    .about__body {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+    .about__body > * { margin: 0; }
+    .about .eyebrow { margin-bottom: 18px; }
+    .about h2 {
+      margin-bottom: 0;
+      font-size: clamp(32px, 3.2vw, 48px);
+      letter-spacing: -.036em;
+      line-height: 1.07;
+    }
+    .about__lead {
+      max-width: 67ch;
+      color: #514b43;
+      font-size: 16px;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+    .about .principles { counter-reset: point; }
+    .about .principles li {
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .about .principles li::before {
+      counter-increment: point;
+      content: counter(point, decimal-leading-zero);
+      min-width: 28px;
+      color: #945915;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .about .geo { display: block; line-height: 1.5; }
+    .about .geo__label { font-weight: 600; color: #26211c; }
+    .about .chip {
+      padding: 0;
+      border: none;
+      background: none;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .about .chip:not(:last-child)::after { content: "·"; color: #925817; margin: 0 2px 0 6px; }
+    .about__tg {
+      padding: 20px 0 0;
+      gap: 14px;
+      border: none;
+      border-top: 1px solid #dcd5cc;
+      border-radius: 0;
+    }
+    .about .about__tg:hover { box-shadow: none; transform: none; }
+    .about__tg-icon { width: 42px; height: 42px; }
+    .about__tg-text b { font-size: 14.5px; }
+    .about__tg-text span { font-size: 13px; }
+    .about .about__tg-btn {
+      margin-left: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #87500e;
+      font-weight: 600;
+    }
+    .about__tg-btn::after { content: '↗'; margin-left: 5px; }
+    .about__tg:is(:hover, :focus-visible) .about__tg-btn { text-decoration: underline; text-underline-offset: 4px; }
+
+    .about .founders {
+      width: 100%;
+      max-width: 460px;
+      margin-inline: auto;
+      background: #25211c;
+      color: #fff;
+      border-radius: 14px;
+      border: none;
+      box-shadow: none;
+    }
+    .founders__photo { height: auto; aspect-ratio: auto; max-height: none; }
+    .founders__text { padding: 20px 24px 24px; }
+    .founders__text h3 { font-size: 19px; letter-spacing: -.02em; font-weight: 600; margin-bottom: 8px; }
+    .founders__text p { color: #e1dad1; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+
+    @media (max-width: 1023px) {
+      .about__grid { grid-template-columns: 1fr; }
+      .about__tg { flex-wrap: wrap; }
+      .about__tg-btn { min-height: 44px; }
     }
 
     @media (min-width: 1024px) {
-      /* Единая экранная высота для «О компании», «Ипотека» и финального экрана «Контакты + Подвал» */
       .about {
         min-height: max(680px, 100svh);
         display: flex;
         align-items: center;
         padding: clamp(16px, 2.2vh, 28px) 0;
       }
-
       .about > .container { width: 100%; }
-
       .about__grid {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 390px);
         align-items: stretch;
         gap: clamp(28px, 4vw, 64px);
       }
+      .about__body { gap: clamp(24px, 2.4vw, 36px); }
+      .about__lead { font-size: clamp(15px, 1.2vw, 17.5px); }
+      .about .principles li { font-size: 16px; }
 
-      .about__body {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+      /* Высоту ряда задаёт текст слева. Фото занимает остаток над подписью. */
+      .about .founders { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+      .founders picture { display: block; position: relative; }
+      .founders__photo {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
       }
-
-      .about .section-head { margin-bottom: clamp(14px, 2vh, 22px); }
-      .about .section-head .eyebrow { margin-bottom: 8px; }
-      .about .section-head h2 {
-        font-size: clamp(28px, 2.8vw, 40px);
-        line-height: 1.12;
-      }
-
-      .about__lead {
-        font-size: clamp(15px, 1.2vw, 17.5px);
-        line-height: 1.52;
-        margin-bottom: 0;
-      }
-
-      .about .principles { margin: clamp(12px, 1.8vh, 20px) 0; }
-      .about .principles li {
-        padding: clamp(8px, 1.1vh, 11px) 0;
-        font-size: 14.5px;
-      }
-
-      .about .geo {
-        margin-bottom: clamp(12px, 1.8vh, 20px);
-        gap: 8px;
-      }
-
-      .about .chip {
-        padding: 5px 12px;
-        font-size: 13px;
-      }
-
-      .about__tg {
-        padding: 12px 18px;
-        gap: 14px;
-      }
-
-      .about__tg-icon { width: 42px; height: 42px; }
-      .about__tg-text b { font-size: 14.5px; }
-      .about__tg-text span { font-size: 13px; }
-
-      .about .founders {
-        width: clamp(320px, 27vw, 390px);
-        max-width: 42vw;
-        margin-left: auto;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .about .founders__photo {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: auto;
-        max-height: none;
-        object-fit: contain;
-      }
-
-      .about .founders__text { padding: 14px 20px 16px; }
-      .about .founders__text h3 { font-size: 18.5px; margin-bottom: 5px; }
-      .about .founders__text p { font-size: 13.5px; line-height: 1.45; }
 
       /* Ипотека — расширяем по вертикали до полного экрана */
       .mortgage {
@@ -2307,24 +2400,6 @@
 
       .final-screen .contacts > .container { width: 100%; }
 
-      .final-screen .contacts .section-head {
-        margin-bottom: clamp(20px, 3vh, 36px);
-      }
-
-      .final-screen .contacts .section-head h2 {
-        font-size: clamp(28px, 3vw, 42px);
-      }
-
-      .final-screen .contacts .person {
-        padding: clamp(22px, 2.4vw, 32px) clamp(20px, 2vw, 28px);
-      }
-
-      .final-screen .contacts .avatar {
-        width: 56px;
-        height: 56px;
-        margin-bottom: 14px;
-        font-size: 24px;
-      }
 
       .final-screen .footer {
         flex: none;
@@ -2874,19 +2949,15 @@
 
             <ul class="principles">
               <li class="hm hm--from-bottom-sm" style="--hm-d:.1s">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4Z" fill="currentColor"/></svg>
                 Прозрачные сметы и сроки
               </li>
               <li class="hm hm--from-bottom-sm" style="--hm-d:.18s">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4Z" fill="currentColor"/></svg>
                 Высококвалифицированные бригады
               </li>
               <li class="hm hm--from-bottom-sm" style="--hm-d:.26s">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4Z" fill="currentColor"/></svg>
                 Личная гарантия качества от основателей
               </li>
               <li class="hm hm--from-bottom-sm" style="--hm-d:.34s">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4Z" fill="currentColor"/></svg>
                 Открытый диалог с&nbsp;клиентами и&nbsp;партнёрами
               </li>
             </ul>
@@ -3007,33 +3078,49 @@
         <div class="section-head">
           <p class="eyebrow hm hm--from-left-md" style="--hm-d:0s">Контакты</p>
           <h2 class="hm hm--from-right-md" style="--hm-d:.08s">Обсудим ваш будущий дом</h2>
-          <p class="section-head__sub hm hm--from-bottom-sm" style="--hm-d:.16s">Позвоните или напишите в Телеграм — расскажем о проектах, сроках и стоимости.</p>
+          <p class="section-head__sub hm hm--from-bottom-sm" style="--hm-d:.16s">Позвоните нам, чтобы узнать о проектах, сроках и стоимости строительства.</p>
         </div>
 
-        <div class="cards-3">
-          <article class="person hm hm--from-bottom-md" style="--hm-d:.06s">
-            <span class="avatar" aria-hidden="true">С</span>
-            <h3>Сергей</h3>
-            <p class="person__role">Строительство и проекты</p>
-            <a class="person__phone" href="tel:+79625730301">+7 962 573-03-01</a>
-          </article>
-
-          <article class="person hm hm--from-bottom-md" style="--hm-d:.18s">
-            <span class="avatar avatar--second" aria-hidden="true">П</span>
-            <h3>Павел</h3>
-            <p class="person__role">Развитие партнёрства</p>
-            <a class="person__phone" href="tel:+79625710587">+7 962 571-05-87</a>
-          </article>
-
-          <article class="person person--tg hm hm--from-bottom-md" style="--hm-d:.3s">
-            <span class="avatar avatar--tg" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.1-.8-2-1.9-1.6L2.7 9.6c-1.2.4-1.1 2.1.1 2.4l4.6 1.3 1.8 5.6c.3 1 1.6 1.3 2.3.5l2.5-2.7 4.6 3.4c.9.7 2.2.2 2.4-.9l2.9-14.6ZM8.5 12.9l9.3-6.1c.2-.1.4.1.2.3l-7.6 7.2c-.2.2-.3.4-.4.7l-.4 2.6c0 .3-.5.3-.6 0l-1-4c-.1-.3 0-.6.5-.7Z" fill="currentColor"/></svg>
+        <div class="contact-grid">
+          <a class="contact-card hm hm--from-bottom-md" style="--hm-d:0.06s" href="tel:+79625730301">
+            <div class="contact-card__head">
+              <span class="contact-card__photo" aria-hidden="true"></span>
+              <div>
+                <h3>Сергей</h3>
+                <p>Строительство и проекты</p>
+              </div>
+            </div>
+            <span class="contact-card__link">
+              +7 962 573-03-01
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg>
             </span>
-            <h3>Телеграм-канал</h3>
-            <p class="person__role">Новости строек и проекты</p>
-            <a class="person__phone" href="https://t.me/stroygrant16" target="_blank" rel="noopener">t.me/stroygrant16</a>
-            <a class="btn btn--small" href="https://t.me/stroygrant16" target="_blank" rel="noopener">Подписаться</a>
-          </article>
+          </a>
+          <a class="contact-card hm hm--from-bottom-md" style="--hm-d:0.18s" href="tel:+79625710587">
+            <div class="contact-card__head">
+              <span class="contact-card__photo contact-card__photo--pavel" aria-hidden="true"></span>
+              <div>
+                <h3>Павел</h3>
+                <p>Развитие партнёрства</p>
+              </div>
+            </div>
+            <span class="contact-card__link">
+              +7 962 571-05-87
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </span>
+          </a>
+          <a class="contact-card hm hm--from-bottom-md" style="--hm-d:0.30s" href="https://t.me/stroygrant16" target="_blank" rel="noopener">
+            <div class="contact-card__head">
+              <span class="contact-card__photo contact-card__photo--tg" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.1-.8-2-1.9-1.6L2.7 9.6c-1.2.4-1.1 2.1.1 2.4l4.6 1.3 1.8 5.6c.3 1 1.6 1.3 2.3.5l2.5-2.7 4.6 3.4c.9.7 2.2.2 2.4-.9l2.9-14.6ZM8.5 12.9l9.3-6.1c.2-.1.4.1.2.3l-7.6 7.2c-.2.2-.3.4-.4.7l-.4 2.6c0 .3-.5.3-.6 0l-1-4c-.1-.3 0-.6.5-.7Z" fill="currentColor"/></svg></span>
+              <div>
+                <h3>Телеграм-канал</h3>
+                <p>Новости строек и проекты</p>
+              </div>
+            </div>
+            <span class="contact-card__link">
+              @stroygrant16
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
